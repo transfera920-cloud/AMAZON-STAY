@@ -14,6 +14,7 @@ export const Hero: React.FC = () => (
         </ol>
       </nav>
       <div className="text-xs sm:text-sm font-medium text-[#34D399] mb-4 tracking-wider">登山安全宣導｜高山領隊實務</div>
+      <p className="text-xs text-[#8E9B93] mb-4">作者：亞馬遜國家山岳協會（高山領隊實務）｜最後更新：2026-12-12</p>
       <div className="space-y-3 mb-8">
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black tracking-tight text-[#F3F1EC] leading-tight">留守人不是等消息的人</h1>
         <p className="text-xl sm:text-2xl font-serif text-[#E09443] font-medium">固定專業留守、衛星回報與救援啟動判斷</p>
