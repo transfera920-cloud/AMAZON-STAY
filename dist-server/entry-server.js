@@ -1,1293 +1,689 @@
 import { renderToString } from "react-dom/server";
 import "react";
-import { jsxDEV } from "react/jsx-dev-runtime";
-//#region src/components/Navbar.tsx
-var _jsxFileName$11 = "/app/applet/src/components/Navbar.tsx";
-var Navbar = () => {
-	return /* @__PURE__ */ jsxDEV("header", {
-		className: "sticky top-0 z-40 bg-[#0C100E]/95 backdrop-blur-md border-b border-[#1F2B24]",
-		children: [/* @__PURE__ */ jsxDEV("div", {
-			className: "max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between",
-			children: [/* @__PURE__ */ jsxDEV("a", {
-				href: "https://amazon-hike.com/",
-				className: "text-lg font-bold tracking-tight text-[#E6E4DE] hover:text-[#34D399] transition-colors whitespace-nowrap font-serif",
-				children: "亞馬遜國家山岳協會"
-			}, void 0, false, {
-				fileName: _jsxFileName$11,
-				lineNumber: 8,
-				columnNumber: 9
-			}, void 0), /* @__PURE__ */ jsxDEV("nav", {
-				"aria-label": "章節導覽",
-				className: "hidden lg:flex items-center gap-4 text-xs font-medium text-[#9CA3AF]",
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+// src/components/Navbar.tsx
+var NAV = [
+	["sec-1", "一、專業留守"],
+	["sec-2", "二、行前資訊包"],
+	["sec-3", "三、衛星回報"],
+	["sec-4", "四、延誤與異常"],
+	["sec-5", "五、誰決定報案"],
+	["sec-6", "六、空勤救援"],
+	["sec-7", "七、家屬與資訊"],
+	["sec-8", "八、事故後檢討"],
+	["checklists", "檢核表"],
+	["faq", "FAQ"]
+];
+var Navbar = () => /* @__PURE__ */ jsxs("header", {
+	className: "sticky top-0 z-40 bg-[#0C100E]/95 backdrop-blur-md border-b border-[#1F2B24]",
+	children: [/* @__PURE__ */ jsxs("div", {
+		className: "max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between",
+		children: [/* @__PURE__ */ jsx("a", {
+			href: "https://amazon-hike.com/",
+			className: "text-lg font-bold tracking-tight text-[#E6E4DE] hover:text-[#34D399] transition-colors whitespace-nowrap font-serif",
+			children: "亞馬遜國家山岳協會"
+		}), /* @__PURE__ */ jsx("nav", {
+			"aria-label": "頁內導覽",
+			className: "hidden xl:flex items-center gap-3 text-xs font-medium text-[#9CA3AF]",
+			children: NAV.map(([id, t]) => /* @__PURE__ */ jsx("a", {
+				href: `#${id}`,
+				className: "hover:text-[#F3F1EC] py-1",
+				children: t
+			}, id))
+		})]
+	}), /* @__PURE__ */ jsx("nav", {
+		"aria-label": "行動版頁內導覽",
+		className: "xl:hidden flex items-center gap-4 px-4 py-2 overflow-x-auto text-xs font-medium text-[#9CA3AF] border-t border-[#1F2B24]",
+		children: NAV.map(([id, t]) => /* @__PURE__ */ jsx("a", {
+			href: `#${id}`,
+			className: "whitespace-nowrap hover:text-[#F3F1EC]",
+			children: t
+		}, id))
+	})]
+});
+// src/components/ui.tsx
+var L = ({ href, children }) => /* @__PURE__ */ jsx("a", {
+	href,
+	className: "text-[#34D399] underline underline-offset-4 hover:text-[#A7F3D0]",
+	children
+});
+var Sec = ({ id, title, alt, children }) => /* @__PURE__ */ jsx("section", {
+	id,
+	className: `py-12 sm:py-16 border-b border-[#1F2B24] ${alt ? "bg-[#0F1412]" : "bg-[#0C100E]"}`,
+	children: /* @__PURE__ */ jsxs("div", {
+		className: "max-w-4xl mx-auto px-4 sm:px-6",
+		children: [/* @__PURE__ */ jsx("h2", {
+			className: "text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EC] tracking-tight mb-8",
+			children: title
+		}), /* @__PURE__ */ jsx("div", {
+			className: "space-y-5 text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed",
+			children
+		})]
+	})
+});
+var Card = ({ title, tone = "g", children }) => /* @__PURE__ */ jsxs("div", {
+	className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
+	children: [/* @__PURE__ */ jsx("h3", {
+		className: `text-lg font-serif font-bold mb-3 ${tone === "o" ? "text-[#E09443]" : "text-[#34D399]"}`,
+		children: title
+	}), /* @__PURE__ */ jsx("div", {
+		className: "text-base text-[#CDC8BD] leading-relaxed space-y-2",
+		children
+	})]
+});
+var Rule = ({ children }) => /* @__PURE__ */ jsx("div", {
+	className: "border-l-4 border-[#E09443] pl-5 py-3 bg-[#1A1712] rounded-r-md font-serif text-[#F3F1EC] font-bold leading-relaxed",
+	children
+});
+var Tbl = ({ head, rows, caption }) => /* @__PURE__ */ jsxs("div", {
+	className: "bg-[#131A17] rounded-lg border border-[#1F2B24] overflow-hidden",
+	children: [caption && /* @__PURE__ */ jsx("div", {
+		className: "px-5 py-3 bg-[#18221E] border-b border-[#1F2B24] text-sm sm:text-base font-bold text-[#F3F1EC]",
+		children: caption
+	}), /* @__PURE__ */ jsx("div", {
+		className: "overflow-x-auto",
+		children: /* @__PURE__ */ jsxs("table", {
+			className: "w-full text-left text-sm font-serif min-w-[560px]",
+			children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsx("tr", {
+				className: "bg-[#101614] border-b border-[#1F2B24] text-[#8E9B93]",
+				children: head.map((h) => /* @__PURE__ */ jsx("th", {
+					className: "p-3 font-medium",
+					children: h
+				}, h))
+			}) }), /* @__PURE__ */ jsx("tbody", {
+				className: "divide-y divide-[#1F2B24]",
+				children: rows.map((r, i) => /* @__PURE__ */ jsx("tr", {
+					className: "align-top",
+					children: r.map((c, j) => /* @__PURE__ */ jsx("td", {
+						className: `p-3 ${j === 0 ? "text-[#34D399] font-medium" : ""}`,
+						children: c
+					}, j))
+				}, i))
+			})]
+		})
+	})]
+});
+var Ul = ({ items }) => /* @__PURE__ */ jsx("ul", {
+	className: "space-y-2 pl-6 list-disc text-[#F3F1EC]",
+	children: items.map((t, i) => /* @__PURE__ */ jsx("li", { children: t }, i))
+});
+var Check = ({ items }) => /* @__PURE__ */ jsx("ul", {
+	className: "space-y-2 text-[#F3F1EC]",
+	children: items.map((t) => /* @__PURE__ */ jsxs("li", {
+		className: "flex gap-3",
+		children: [/* @__PURE__ */ jsx("span", {
+			"aria-hidden": "true",
+			className: "text-[#34D399]",
+			children: "☐"
+		}), /* @__PURE__ */ jsx("span", { children: t })]
+	}, t))
+});
+// src/components/Hero.tsx
+var Hero = () => /* @__PURE__ */ jsx("section", {
+	className: "pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-[#1F2B24] bg-[#0C100E]",
+	children: /* @__PURE__ */ jsxs("div", {
+		className: "max-w-4xl mx-auto px-4 sm:px-6",
+		children: [
+			/* @__PURE__ */ jsx("nav", {
+				"aria-label": "麵包屑",
+				className: "mb-6 text-xs text-[#8E9B93]",
+				children: /* @__PURE__ */ jsxs("ol", {
+					className: "flex flex-wrap items-center gap-1.5",
+					children: [
+						/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", {
+							href: "https://amazon-hike.com/",
+							className: "hover:text-[#E6E4DE]",
+							children: "首頁"
+						}) }),
+						/* @__PURE__ */ jsx("li", {
+							"aria-hidden": "true",
+							className: "text-[#364A3E]",
+							children: "›"
+						}),
+						/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", {
+							href: "https://amazon-hike.com/intro",
+							className: "hover:text-[#E6E4DE]",
+							children: "登山入門教學"
+						}) }),
+						/* @__PURE__ */ jsx("li", {
+							"aria-hidden": "true",
+							className: "text-[#364A3E]",
+							children: "›"
+						}),
+						/* @__PURE__ */ jsx("li", {
+							"aria-current": "page",
+							className: "text-[#34D399]",
+							children: "留守人不是等消息的人"
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "text-xs sm:text-sm font-medium text-[#34D399] mb-4 tracking-wider",
+				children: "登山安全宣導｜高山領隊實務"
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "space-y-3 mb-8",
+				children: [/* @__PURE__ */ jsx("h1", {
+					className: "text-3xl sm:text-4xl lg:text-5xl font-serif font-black tracking-tight text-[#F3F1EC] leading-tight",
+					children: "留守人不是等消息的人"
+				}), /* @__PURE__ */ jsx("p", {
+					className: "text-xl sm:text-2xl font-serif text-[#E09443] font-medium",
+					children: "固定專業留守、衛星回報與空勤救援判斷"
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "space-y-5 font-serif text-[#E6E4DE] leading-relaxed text-base sm:text-lg",
 				children: [
-					/* @__PURE__ */ jsxDEV("a", {
-						href: "#chapter-1",
-						className: "hover:text-[#F3F1EC] transition-colors py-1",
-						children: "一、前言"
-					}, void 0, false, {
-						fileName: _jsxFileName$11,
-						lineNumber: 17,
-						columnNumber: 11
-					}, void 0),
-					/* @__PURE__ */ jsxDEV("a", {
-						href: "#chapter-2",
-						className: "hover:text-[#F3F1EC] transition-colors py-1",
-						children: "二、角色定義"
-					}, void 0, false, {
-						fileName: _jsxFileName$11,
-						lineNumber: 18,
-						columnNumber: 11
-					}, void 0),
-					/* @__PURE__ */ jsxDEV("a", {
-						href: "#chapter-3",
-						className: "hover:text-[#F3F1EC] transition-colors py-1",
-						children: "三、行前階段"
-					}, void 0, false, {
-						fileName: _jsxFileName$11,
-						lineNumber: 19,
-						columnNumber: 11
-					}, void 0),
-					/* @__PURE__ */ jsxDEV("a", {
-						href: "#chapter-4",
-						className: "hover:text-[#F3F1EC] transition-colors py-1",
-						children: "四、行進期間"
-					}, void 0, false, {
-						fileName: _jsxFileName$11,
-						lineNumber: 20,
-						columnNumber: 11
-					}, void 0),
-					/* @__PURE__ */ jsxDEV("a", {
-						href: "#chapter-5",
-						className: "hover:text-[#F3F1EC] transition-colors py-1",
-						children: "五、事故發生"
-					}, void 0, false, {
-						fileName: _jsxFileName$11,
-						lineNumber: 21,
-						columnNumber: 11
-					}, void 0),
-					/* @__PURE__ */ jsxDEV("a", {
-						href: "#chapter-6",
-						className: "hover:text-[#F3F1EC] transition-colors py-1",
-						children: "六、行程結束"
-					}, void 0, false, {
-						fileName: _jsxFileName$11,
-						lineNumber: 22,
-						columnNumber: 11
-					}, void 0),
-					/* @__PURE__ */ jsxDEV("a", {
-						href: "#chapter-7",
-						className: "hover:text-[#F3F1EC] transition-colors py-1",
-						children: "七、結語"
-					}, void 0, false, {
-						fileName: _jsxFileName$11,
-						lineNumber: 23,
-						columnNumber: 11
-					}, void 0)
-				]
-			}, void 0, true, {
-				fileName: _jsxFileName$11,
-				lineNumber: 16,
-				columnNumber: 9
-			}, void 0)]
-		}, void 0, true, {
-			fileName: _jsxFileName$11,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0), /* @__PURE__ */ jsxDEV("nav", {
-			"aria-label": "行動版章節導覽",
-			className: "lg:hidden flex items-center gap-4 px-4 py-2 overflow-x-auto text-xs font-medium text-[#9CA3AF] border-t border-[#1F2B24] no-scrollbar",
-			children: [
-				/* @__PURE__ */ jsxDEV("a", {
-					href: "#chapter-1",
-					className: "whitespace-nowrap hover:text-[#F3F1EC]",
-					children: "一、前言"
-				}, void 0, false, {
-					fileName: _jsxFileName$11,
-					lineNumber: 29,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("a", {
-					href: "#chapter-2",
-					className: "whitespace-nowrap hover:text-[#F3F1EC]",
-					children: "二、角色定義"
-				}, void 0, false, {
-					fileName: _jsxFileName$11,
-					lineNumber: 30,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("a", {
-					href: "#chapter-3",
-					className: "whitespace-nowrap hover:text-[#F3F1EC]",
-					children: "三、行前階段"
-				}, void 0, false, {
-					fileName: _jsxFileName$11,
-					lineNumber: 31,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("a", {
-					href: "#chapter-4",
-					className: "whitespace-nowrap hover:text-[#F3F1EC]",
-					children: "四、行進期間"
-				}, void 0, false, {
-					fileName: _jsxFileName$11,
-					lineNumber: 32,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("a", {
-					href: "#chapter-5",
-					className: "whitespace-nowrap hover:text-[#F3F1EC]",
-					children: "五、事故發生"
-				}, void 0, false, {
-					fileName: _jsxFileName$11,
-					lineNumber: 33,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("a", {
-					href: "#chapter-6",
-					className: "whitespace-nowrap hover:text-[#F3F1EC]",
-					children: "六、行程結束"
-				}, void 0, false, {
-					fileName: _jsxFileName$11,
-					lineNumber: 34,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("a", {
-					href: "#chapter-7",
-					className: "whitespace-nowrap hover:text-[#F3F1EC]",
-					children: "七、結語"
-				}, void 0, false, {
-					fileName: _jsxFileName$11,
-					lineNumber: 35,
-					columnNumber: 9
-				}, void 0)
-			]
-		}, void 0, true, {
-			fileName: _jsxFileName$11,
-			lineNumber: 28,
-			columnNumber: 7
-		}, void 0)]
-	}, void 0, true, {
-		fileName: _jsxFileName$11,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
-};
-//#endregion
-//#region src/components/Hero.tsx
-var _jsxFileName$10 = "/app/applet/src/components/Hero.tsx";
-var Hero = () => {
-	return /* @__PURE__ */ jsxDEV("section", {
-		className: "pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-[#1F2B24] bg-[#0C100E]",
-		children: /* @__PURE__ */ jsxDEV("div", {
-			className: "max-w-4xl mx-auto px-4 sm:px-6",
-			children: [
-				/* @__PURE__ */ jsxDEV("nav", {
-					"aria-label": "麵包屑",
-					className: "mb-6 text-xs text-[#8E9B93]",
-					children: /* @__PURE__ */ jsxDEV("ol", {
-						className: "flex flex-wrap items-center gap-1.5",
+					/* @__PURE__ */ jsx(Rule, { children: "核心決策規則：隊員走不動、原因不明，不管是真的或是假的走不動，皆以高山症論定，直接叫空勤救援。不猜、不等。" }),
+					/* @__PURE__ */ jsx("p", { children: "這是高山領隊的實際帶隊經驗，不是從別處抄來的整理。作者的做法與教訓如下：" }),
+					/* @__PURE__ */ jsxs("ul", {
+						className: "space-y-2 pl-6 list-disc text-[#F3F1EC]",
 						children: [
-							/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
-								href: "https://amazon-hike.com/",
-								className: "hover:text-[#E6E4DE] transition-colors",
-								children: "首頁"
-							}, void 0, false, {
-								fileName: _jsxFileName$10,
-								lineNumber: 12,
-								columnNumber: 15
-							}, void 0) }, void 0, false, {
-								fileName: _jsxFileName$10,
-								lineNumber: 11,
-								columnNumber: 13
-							}, void 0),
-							/* @__PURE__ */ jsxDEV("li", {
-								"aria-hidden": "true",
-								className: "text-[#364A3E]",
-								children: "›"
-							}, void 0, false, {
-								fileName: _jsxFileName$10,
-								lineNumber: 16,
-								columnNumber: 13
-							}, void 0),
-							/* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", {
-								href: "https://amazon-hike.com/intro",
-								className: "hover:text-[#E6E4DE] transition-colors",
-								children: "登山入門教學"
-							}, void 0, false, {
-								fileName: _jsxFileName$10,
-								lineNumber: 18,
-								columnNumber: 15
-							}, void 0) }, void 0, false, {
-								fileName: _jsxFileName$10,
-								lineNumber: 17,
-								columnNumber: 13
-							}, void 0),
-							/* @__PURE__ */ jsxDEV("li", {
-								"aria-hidden": "true",
-								className: "text-[#364A3E]",
-								children: "›"
-							}, void 0, false, {
-								fileName: _jsxFileName$10,
-								lineNumber: 22,
-								columnNumber: 13
-							}, void 0),
-							/* @__PURE__ */ jsxDEV("li", {
-								"aria-current": "page",
-								className: "text-[#34D399]",
-								children: "登山留守人的角色與價值"
-							}, void 0, false, {
-								fileName: _jsxFileName$10,
-								lineNumber: 23,
-								columnNumber: 13
-							}, void 0)
+							/* @__PURE__ */ jsx("li", { children: "留守人是固定的專業留守人。" }),
+							/* @__PURE__ */ jsx("li", { children: "我有衛星通訊設備，定時或是有狀況，或是到營地時都會回報。" }),
+							/* @__PURE__ */ jsx("li", { children: "有遇過留守人誤判，我認為要報案，留守人認為不用。" }),
+							/* @__PURE__ */ jsx("li", { children: "我最近遇到的死亡案例，是我跟留守人跟消防都誤判。" }),
+							/* @__PURE__ */ jsx("li", { children: "結論是，不管隊員是真的或是假的走不動，原因不明皆以高山症論定，直接叫空勤救援。" })
 						]
-					}, void 0, true, {
-						fileName: _jsxFileName$10,
-						lineNumber: 10,
-						columnNumber: 11
-					}, void 0)
-				}, void 0, false, {
-					fileName: _jsxFileName$10,
-					lineNumber: 9,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "text-xs sm:text-sm font-medium text-[#34D399] mb-4 tracking-wider",
-					children: "登山安全宣導"
-				}, void 0, false, {
-					fileName: _jsxFileName$10,
-					lineNumber: 30,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "space-y-3 mb-8",
-					children: [/* @__PURE__ */ jsxDEV("h1", {
-						className: "text-3xl sm:text-4xl lg:text-5xl font-serif font-black tracking-tight text-[#F3F1EC] leading-tight",
-						children: "登山留守人的角色與價值"
-					}, void 0, false, {
-						fileName: _jsxFileName$10,
-						lineNumber: 36,
-						columnNumber: 11
-					}, void 0), /* @__PURE__ */ jsxDEV("p", {
-						className: "text-xl sm:text-2xl font-serif text-[#E09443] font-medium",
-						children: "山下的守護者"
-					}, void 0, false, {
-						fileName: _jsxFileName$10,
-						lineNumber: 39,
-						columnNumber: 11
-					}, void 0)]
-				}, void 0, true, {
-					fileName: _jsxFileName$10,
-					lineNumber: 35,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "border-l-4 border-[#34D399] pl-5 sm:pl-6 py-2 bg-[#131A17] rounded-r-md border-y border-r border-[#1F2B24]",
-					children: /* @__PURE__ */ jsxDEV("p", {
-						className: "text-base sm:text-lg text-[#E6E4DE] leading-relaxed font-serif",
-						children: "重新定義留守人於登山安全的角色——他不是等待消息的人，而是守護整趟旅程安全的最後一道防線。"
-					}, void 0, false, {
-						fileName: _jsxFileName$10,
-						lineNumber: 46,
-						columnNumber: 11
-					}, void 0)
-				}, void 0, false, {
-					fileName: _jsxFileName$10,
-					lineNumber: 45,
-					columnNumber: 9
-				}, void 0)
+					}),
+					/* @__PURE__ */ jsx("p", { children: "三方都誤判，表示問題不在某一個人，是判斷標準有漏洞。所以新標準把「猜」拿掉。案例細節不在此公開，本文只保留這個事實與結論。" }),
+					/* @__PURE__ */ jsx("p", {
+						className: "text-[#E09443] font-bold",
+						children: "核心觀點：安全感不等於安全。留守不是留下電話求安心，是山下真的有人能判斷、能啟動救援。"
+					})
+				]
+			})
+		]
+	})
+});
+// src/components/Body.tsx
+var H = "https://amazon-hike.com/";
+var Body = () => /* @__PURE__ */ jsxs(Fragment, { children: [
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "sec-0",
+		title: "留守人是什麼角色",
+		alt: true,
+		children: [
+			/* @__PURE__ */ jsx("p", { children: "留守人不是遠端領隊，也不是山上決策者。他是山下的資訊管理者、異常發現者、外部資源協調者。他不干預山上的路線與行進決策，但山上領隊回報要報案、要求援時，他的工作是立刻執行，不是審核。" }),
+			/* @__PURE__ */ jsx(Tbl, {
+				head: ["傳統認知", "實際帶隊的留守觀念"],
+				rows: [
+					["被動等待消息", "看回報節點，缺報就是異常訊號"],
+					["留下電話求安心", "固定專業人員，真的能判斷、能啟動救援"],
+					["事故發生才開始聯絡", "行前就建立資訊包與觸發條件"],
+					["家屬輪流或隨便找人", "懂登山、懂路線、懂領隊方式的固定留守人"]
+				]
+			}),
+			/* @__PURE__ */ jsx("p", { children: "四個階段各有任務：行前拿齊資料並確認、行進中收回報並比對節點、事故時啟動並提供資訊、結束後檢討並修正制度。" })
+		]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "sec-1",
+		title: "一、固定的專業留守人，不是家屬輪流",
+		children: [
+			/* @__PURE__ */ jsx("p", { children: "留守人不是家屬輪流，也不是隨便留個電話。是固定的人、專業的，懂登山、懂路線、懂領隊帶隊方式。留守人是制度，不是形式。" }),
+			/* @__PURE__ */ jsx(Tbl, {
+				caption: "固定專業留守人的條件",
+				head: ["條件", "為什麼需要"],
+				rows: [
+					["懂登山、懂路線", "才看得出回報位置合不合理、哪一段是風險段"],
+					["懂領隊帶隊方式", "知道這位領隊怎麼回報、怎麼決策，缺報時才有比對基準"],
+					["能看地圖與 GPX", "用座標對照路線、撤退點與可能的降落點"],
+					["能對接消防與空勤", "報案時資訊一次給齊，不來回補問"],
+					["情緒穩定", "壓力下不勸等、不被家屬帶著走"],
+					["守資訊、不散播謠言", "只對外說已確認的事實"]
+				]
+			}),
+			/* @__PURE__ */ jsx(Card, {
+				tone: "o",
+				title: "家屬為什麼不適合當唯一留守人",
+				children: /* @__PURE__ */ jsx("p", { children: "家屬最在意平安，缺報時容易恐慌，或反過來為了求安心而勸「再等等」。也常看不懂路線與地圖。家屬可以是被通知的對象，不應是判斷與啟動的人。" })
+			}),
+			/* @__PURE__ */ jsxs("p", { children: [
+				"延伸閱讀：",
+				/* @__PURE__ */ jsx(L, {
+					href: `${H}chapter02/`,
+					children: "行前規劃，留守與緊急資訊"
+				}),
+				"。"
+			] })
+		]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "sec-2",
+		title: "二、行前資訊包：留守人要拿到什麼才算數",
+		alt: true,
+		children: [
+			/* @__PURE__ */ jsx(Ul, { items: [
+				"完整行程計畫書",
+				"GPX 軌跡檔",
+				"每日營地與回報節點",
+				"全員名冊與健康資料",
+				"保險與申請資料",
+				"衛星通訊設備號碼",
+				"撤退路線",
+				"觸發條件（什麼狀況直接啟動）"
+			] }),
+			/* @__PURE__ */ jsx("p", { children: "留守人行前要確認：資料齊全、讀得懂路線、知道每個節點的時間、知道觸發條件，並跟領隊對過一次流程。缺任何一項，退回領隊補齊，補齊前不算留守成立。" }),
+			/* @__PURE__ */ jsx(Check, { items: [
+				"行程計畫書已收到並讀過",
+				"GPX 能開啟並對照地圖",
+				"每日營地與回報節點已寫明",
+				"名冊與健康資料齊全",
+				"保險與入山入園申請資料齊全",
+				"衛星設備號碼已測試通訊",
+				"撤退路線已標在地圖上",
+				"觸發條件已與領隊確認"
+			] })
+		]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "sec-3",
+		title: "三、衛星回報制度：定時、狀況、營地三種節點",
+		children: [
+			/* @__PURE__ */ jsx("p", { children: "領隊用衛星通訊設備，定時、有狀況、或到營地時都回報。三種節點各有用途：" }),
+			/* @__PURE__ */ jsx(Tbl, {
+				head: [
+					"節點",
+					"何時回報",
+					"用途"
+				],
+				rows: [
+					[
+						"定時回報",
+						"行前約定固定時段",
+						"確認隊伍仍在運作、位置合理"
+					],
+					[
+						"狀況回報",
+						"有狀況就報，不等定時",
+						"讓留守人提早進入警戒或啟動"
+					],
+					[
+						"營地回報",
+						"抵達營地時",
+						"確認進度與當日是否安全落地"
+					]
+				]
+			}),
+			/* @__PURE__ */ jsx(Card, {
+				title: "回報內容固定格式",
+				children: /* @__PURE__ */ jsx("p", { children: "位置（座標或地名）、人數、狀況、下一節點時間。格式固定，缺報時才有依據判斷。" })
+			}),
+			/* @__PURE__ */ jsx(Card, {
+				tone: "o",
+				title: "沒收到回報的處理流程",
+				children: /* @__PURE__ */ jsx(Ul, { items: [
+					"查設備訊息是否延遲，再核對下一節點時間",
+					"用備用管道聯絡領隊與同行成員",
+					"確認不到，視為異常訊號，依觸發條件啟動，不拖到下一個節點"
+				] })
+			}),
+			/* @__PURE__ */ jsx(Card, {
+				title: "衛星設備的限制",
+				children: /* @__PURE__ */ jsx("p", { children: "谷地、密林、岩壁遮蔽會影響訊號；訊息可能延遲；電力有限；訂閱要在行前確認有效。這些限制要寫進資訊包，不能當作缺報的理由。技術規格與服務條款以設備廠商當期說明為準。" })
+			})
+		]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "sec-4",
+		title: "四、正常延誤 vs 真正異常：缺回報就是訊號",
+		alt: true,
+		children: [
+			/* @__PURE__ */ jsx("p", { children: "失聯判斷不是等幾小時，是回報節點有沒有到。定時、狀況、營地三種節點缺一個就是異常訊號。要看的是回報節點、路線與天氣，不是固定小時數。" }),
+			/* @__PURE__ */ jsx(Tbl, {
+				head: [
+					"情況",
+					"判斷",
+					"留守人動作"
+				],
+				rows: [
+					[
+						"山屋晚到，但節點回報有到",
+						"正常延誤",
+						"記錄，對照下一節點"
+					],
+					[
+						"天候延後，領隊有回報並說明",
+						"正常延誤",
+						"確認天氣預報與新時間"
+					],
+					[
+						"任一回報節點缺失",
+						"異常訊號",
+						"依缺報流程確認，確認不到即啟動"
+					],
+					[
+						"位置長時間不動，且無說明",
+						"異常訊號",
+						"聯絡領隊，對照路線與天氣"
+					],
+					[
+						"路線明顯偏離計畫",
+						"異常訊號",
+						"對照 GPX 與撤退路線，確認不到即啟動"
+					]
+				]
+			}),
+			/* @__PURE__ */ jsxs("p", { children: [
+				"延伸閱讀：",
+				/* @__PURE__ */ jsx(L, {
+					href: `${H}chapter25/`,
+					children: "時間與光線風險管理"
+				}),
+				"、",
+				/* @__PURE__ */ jsx(L, {
+					href: `${H}chapter26/`,
+					children: "迷路"
+				}),
+				"、",
+				/* @__PURE__ */ jsx(L, {
+					href: `${H}chapter43/`,
+					children: "氣象判讀領隊現場版"
+				}),
+				"、",
+				/* @__PURE__ */ jsx(L, {
+					href: `${H}chapter42/`,
+					children: "失溫"
+				}),
+				"。"
+			] })
+		]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "sec-5",
+		title: "五、誰決定報案：領隊現場判斷優先",
+		children: [
+			/* @__PURE__ */ jsx("p", { children: "有遇過留守人誤判，我認為要報案，留守人認為不用。原則因此固定：領隊現場判斷優先，留守人不質疑、不勸等，立即啟動。" }),
+			/* @__PURE__ */ jsx(Card, {
+				title: "留守人主動發現異常時",
+				children: /* @__PURE__ */ jsx("p", { children: "缺報確認不到、位置或路線異常時，留守人依觸發條件自行啟動，不需要等領隊同意。" })
+			}),
+			/* @__PURE__ */ jsx(Tbl, {
+				caption: "聯繫順序與要提供的資訊",
+				head: [
+					"順序",
+					"對象",
+					"提供資訊"
+				],
+				rows: [
+					[
+						"1",
+						"119（消防，需要空勤時直接說明）",
+						"座標、高度、人數、症狀、天氣、聯絡方式"
+					],
+					[
+						"2",
+						"轄區國家公園管理處或山區主管單位",
+						"隊伍名單、路線、入園資料、最後回報時間"
+					],
+					[
+						"3",
+						"其他協助資源與家屬通知（由留守人統一）",
+						"只說已確認事實"
+					]
+				]
+			}),
+			/* @__PURE__ */ jsxs("p", { children: [
+				"實際窗口與電話以當期公告為準，行前寫進資訊包。報案順序不影響第一時間先叫救援。延伸閱讀：",
+				/* @__PURE__ */ jsx(L, {
+					href: `${H}chapter10/`,
+					children: "求援與應變"
+				}),
+				"、",
+				/* @__PURE__ */ jsx(L, {
+					href: `${H}chapter11/`,
+					children: "緊急應變與野外求生"
+				}),
+				"。"
+			] })
+		]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "sec-6",
+		title: "六、走不動、原因不明，以高山症論定，直接叫空勤救援",
+		alt: true,
+		children: [
+			/* @__PURE__ */ jsx(Rule, { children: "不管隊員是真的或是假的走不動，原因不明皆以高山症論定，直接叫空勤救援。" }),
+			/* @__PURE__ */ jsx("p", { children: "領隊回報隊員走不動、原因不明，留守人不質疑、不勸等，直接啟動空勤救援流程。不猜隊員是不是真的走不動、是不是裝的、是不是休息一下就好。猜的時間就是延誤的時間。新標準是：走不動＋原因不明＝高山症論定＝直接叫空勤救援。" }),
+			/* @__PURE__ */ jsx(Card, {
+				title: "報案資訊一次給齊",
+				children: /* @__PURE__ */ jsx(Ul, { items: [
+					"座標、高度、人數",
+					"症狀、意識、呼吸、步態",
+					"天氣、風速",
+					"降落或吊掛條件"
+				] })
+			}),
+			/* @__PURE__ */ jsx(Card, {
+				title: "等待救援期間的分工",
+				children: /* @__PURE__ */ jsx("p", { children: "領隊在現場：維持隊伍安全、照顧傷病者、保持衛星通訊暢通、依空勤指示準備。留守人在山下：保持與領隊與消防的聯繫、持續更新資訊、通知家屬。優先下撤與求援並行評估，不因下撤評估而延後求援。本文不提供醫療劑量與處置，不是醫療建議。" })
+			}),
+			/* @__PURE__ */ jsxs("p", { children: [
+				"延伸閱讀：",
+				/* @__PURE__ */ jsx(L, {
+					href: `${H}chapter40/`,
+					children: "高山反應，力不從心就是高反"
+				}),
+				"。"
+			] })
+		]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "sec-7",
+		title: "七、家屬通知與資訊管理",
+		children: [/* @__PURE__ */ jsx(Ul, { items: [
+			"誰通知：由留守人統一通知，不由隊員各自傳",
+			"說什麼：已確認的事實與目前處置",
+			"不說什麼：猜測、未經核實的消息、推論原因",
+			"資訊守門人：每一則對外訊息都先核實，避免恐慌與網路謠言干擾救援"
+		] }), /* @__PURE__ */ jsx("p", { children: "家屬壓力大時，留守人守住規則：流程已啟動，進展會告知。不因為壓力而延後或取消報案。" })]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "sec-8",
+		title: "八、事故後檢討：把經驗變制度",
+		alt: true,
+		children: [/* @__PURE__ */ jsx("p", { children: "事故或行程結束後，檢討四件事：通訊流程、回報節點、判斷標準、制度修正。死亡案例的結論是領隊、留守人、消防三方都誤判，所以判斷標準要改，不是追究某個人。" }), /* @__PURE__ */ jsxs(Card, {
+			tone: "o",
+			title: "常見心理陷阱",
+			children: [/* @__PURE__ */ jsx(Ul, { items: [
+				"留守人求安心，只留下形式",
+				"家屬恐慌施壓，要求再等等",
+				"怕報錯案浪費資源",
+				"猜隊員是不是裝的"
+			] }), /* @__PURE__ */ jsxs("p", { children: [
+				"這些都是安全感陷阱，延伸閱讀：",
+				/* @__PURE__ */ jsx(L, {
+					href: `${H}chapter38/`,
+					children: "安全感陷阱"
+				}),
+				"。"
+			] })]
+		})]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "checklists",
+		title: "檢核表與 SOP",
+		children: [
+			/* @__PURE__ */ jsx(Tbl, {
+				caption: "回報節點表",
+				head: [
+					"節點",
+					"時間",
+					"內容"
+				],
+				rows: [
+					[
+						"定時回報",
+						"行前約定",
+						"位置、人數、狀況、下一節點時間"
+					],
+					[
+						"狀況回報",
+						"隨時",
+						"位置、人數、狀況、需要什麼"
+					],
+					[
+						"營地回報",
+						"抵達營地",
+						"位置、人數、狀況、明日出發時間"
+					]
+				]
+			}),
+			/* @__PURE__ */ jsx(Card, {
+				title: "異常啟動流程",
+				children: /* @__PURE__ */ jsx("p", { children: "缺報或領隊通報 → 確認節點與路線天氣 → 走不動＋原因不明則直接叫空勤 → 119 與轄區單位 → 提供報案資訊 → 通知家屬 → 記錄時間軸。" })
+			}),
+			/* @__PURE__ */ jsx(Card, {
+				title: "報案資訊卡",
+				children: /* @__PURE__ */ jsx("p", { children: "座標、高度、人數、症狀、意識、呼吸、步態、天氣、風速、降落或吊掛條件；隊伍名單、路線、最後回報時間、衛星設備號碼、聯絡人。" })
+			}),
+			/* @__PURE__ */ jsx(Card, {
+				title: "自我檢核",
+				children: /* @__PURE__ */ jsx(Check, { items: [
+					"我是固定的專業留守人，不是臨時找人",
+					"我知道三種回報節點與下一節點時間",
+					"我知道缺報的第一步",
+					"領隊說報案，我不質疑、不勸等",
+					"走不動且原因不明，我直接叫空勤",
+					"我只對外說已核實的事實"
+				] })
+			})
+		]
+	}),
+	/* @__PURE__ */ jsxs(Sec, {
+		id: "appendix",
+		title: "附錄速查表",
+		alt: true,
+		children: [/* @__PURE__ */ jsx(Tbl, {
+			head: ["項目", "重點"],
+			rows: [
+				["回報節點", "定時、狀況、營地；格式：位置、人數、狀況、下一節點"],
+				["異常判斷", "節點缺失、位置不動、路線偏離；看節點、路線、天氣"],
+				["報案資訊", "座標、高度、人數、症狀、意識、呼吸、步態、天氣、風速、降落條件"],
+				["聯繫順序", "119（含空勤）→ 轄區管理處 → 家屬由留守人統一通知"],
+				["核心規則", "走不動＋原因不明＝高山症論定＝直接叫空勤救援"]
 			]
-		}, void 0, true, {
-			fileName: _jsxFileName$10,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0)
-	}, void 0, false, {
-		fileName: _jsxFileName$10,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
-};
-//#endregion
-//#region src/components/SectionForeword.tsx
-var _jsxFileName$9 = "/app/applet/src/components/SectionForeword.tsx";
-var SectionForeword = () => {
-	return /* @__PURE__ */ jsxDEV("section", {
-		id: "chapter-1",
-		className: "py-12 sm:py-16 border-b border-[#1F2B24] bg-[#0C100E]",
-		children: /* @__PURE__ */ jsxDEV("div", {
-			className: "max-w-4xl mx-auto px-4 sm:px-6",
-			children: [
-				/* @__PURE__ */ jsxDEV("h2", {
-					className: "text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EC] tracking-tight mb-8",
-					children: "一、前言：被低估的安全角色"
-				}, void 0, false, {
-					fileName: _jsxFileName$9,
-					lineNumber: 9,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "space-y-5 text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed mb-10",
-					children: [/* @__PURE__ */ jsxDEV("p", { children: "在山域活動中，大家往往將注意力集中於領隊能力、隊員體能、裝備準備與路線規劃。然而，有一個角色經常被忽略，卻在危急時刻扮演關鍵作用——留守人員。" }, void 0, false, {
-						fileName: _jsxFileName$9,
-						lineNumber: 15,
-						columnNumber: 11
-					}, void 0), /* @__PURE__ */ jsxDEV("p", { children: "傳統觀念中，留守人常被認為只需「行前留下姓名與電話、知道隊伍去哪裡、等待隊伍平安返家」。這樣的認知，使得留守制度長期停留在形式層面，未能發揮其應有的安全價值。" }, void 0, false, {
-						fileName: _jsxFileName$9,
-						lineNumber: 18,
-						columnNumber: 11
-					}, void 0)]
-				}, void 0, true, {
-					fileName: _jsxFileName$9,
-					lineNumber: 14,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "bg-[#131A17] rounded-lg border border-[#1F2B24] overflow-hidden mb-10",
-					children: [/* @__PURE__ */ jsxDEV("div", {
-						className: "px-5 py-3.5 bg-[#18221E] border-b border-[#1F2B24]",
-						children: /* @__PURE__ */ jsxDEV("h3", {
-							className: "text-sm sm:text-base font-serif font-bold text-[#F3F1EC]",
-							children: "傳統認知／現代留守觀念"
-						}, void 0, false, {
-							fileName: _jsxFileName$9,
-							lineNumber: 26,
-							columnNumber: 13
-						}, void 0)
-					}, void 0, false, {
-						fileName: _jsxFileName$9,
-						lineNumber: 25,
-						columnNumber: 11
-					}, void 0), /* @__PURE__ */ jsxDEV("div", {
-						className: "overflow-x-auto",
-						children: /* @__PURE__ */ jsxDEV("table", {
-							className: "w-full text-left text-sm font-serif",
-							children: [/* @__PURE__ */ jsxDEV("thead", { children: /* @__PURE__ */ jsxDEV("tr", {
-								className: "bg-[#101614] border-b border-[#1F2B24] text-[#8E9B93]",
-								children: [/* @__PURE__ */ jsxDEV("th", {
-									className: "p-4 font-medium w-1/2",
-									children: "傳統認知"
-								}, void 0, false, {
-									fileName: _jsxFileName$9,
-									lineNumber: 35,
-									columnNumber: 19
-								}, void 0), /* @__PURE__ */ jsxDEV("th", {
-									className: "p-4 font-medium w-1/2",
-									children: "現代留守觀念"
-								}, void 0, false, {
-									fileName: _jsxFileName$9,
-									lineNumber: 36,
-									columnNumber: 19
-								}, void 0)]
-							}, void 0, true, {
-								fileName: _jsxFileName$9,
-								lineNumber: 34,
-								columnNumber: 17
-							}, void 0) }, void 0, false, {
-								fileName: _jsxFileName$9,
-								lineNumber: 33,
-								columnNumber: 15
-							}, void 0), /* @__PURE__ */ jsxDEV("tbody", {
-								className: "divide-y divide-[#1F2B24]",
-								children: [
-									/* @__PURE__ */ jsxDEV("tr", {
-										className: "hover:bg-[#161F1B] transition-colors",
-										children: [/* @__PURE__ */ jsxDEV("td", {
-											className: "p-4 text-[#E09443]",
-											children: "被動等待消息"
-										}, void 0, false, {
-											fileName: _jsxFileName$9,
-											lineNumber: 41,
-											columnNumber: 19
-										}, void 0), /* @__PURE__ */ jsxDEV("td", {
-											className: "p-4 text-[#34D399] font-medium",
-											children: "主動監控異常狀況"
-										}, void 0, false, {
-											fileName: _jsxFileName$9,
-											lineNumber: 42,
-											columnNumber: 19
-										}, void 0)]
-									}, void 0, true, {
-										fileName: _jsxFileName$9,
-										lineNumber: 40,
-										columnNumber: 17
-									}, void 0),
-									/* @__PURE__ */ jsxDEV("tr", {
-										className: "hover:bg-[#161F1B] transition-colors",
-										children: [/* @__PURE__ */ jsxDEV("td", {
-											className: "p-4 text-[#E09443]",
-											children: "留下基本聯絡資料即可"
-										}, void 0, false, {
-											fileName: _jsxFileName$9,
-											lineNumber: 45,
-											columnNumber: 19
-										}, void 0), /* @__PURE__ */ jsxDEV("td", {
-											className: "p-4 text-[#34D399] font-medium",
-											children: "掌握完整行程與風險資訊"
-										}, void 0, false, {
-											fileName: _jsxFileName$9,
-											lineNumber: 46,
-											columnNumber: 19
-										}, void 0)]
-									}, void 0, true, {
-										fileName: _jsxFileName$9,
-										lineNumber: 44,
-										columnNumber: 17
-									}, void 0),
-									/* @__PURE__ */ jsxDEV("tr", {
-										className: "hover:bg-[#161F1B] transition-colors",
-										children: [/* @__PURE__ */ jsxDEV("td", {
-											className: "p-4 text-[#E09443]",
-											children: "事故發生才開始聯絡"
-										}, void 0, false, {
-											fileName: _jsxFileName$9,
-											lineNumber: 49,
-											columnNumber: 19
-										}, void 0), /* @__PURE__ */ jsxDEV("td", {
-											className: "p-4 text-[#34D399] font-medium",
-											children: "事前建立應變共識與流程"
-										}, void 0, false, {
-											fileName: _jsxFileName$9,
-											lineNumber: 50,
-											columnNumber: 19
-										}, void 0)]
-									}, void 0, true, {
-										fileName: _jsxFileName$9,
-										lineNumber: 48,
-										columnNumber: 17
-									}, void 0),
-									/* @__PURE__ */ jsxDEV("tr", {
-										className: "hover:bg-[#161F1B] transition-colors",
-										children: [/* @__PURE__ */ jsxDEV("td", {
-											className: "p-4 text-[#E09443]",
-											children: "單純的通訊中繼站"
-										}, void 0, false, {
-											fileName: _jsxFileName$9,
-											lineNumber: 53,
-											columnNumber: 19
-										}, void 0), /* @__PURE__ */ jsxDEV("td", {
-											className: "p-4 text-[#34D399] font-medium",
-											children: "山下的資訊整合與資源協調者"
-										}, void 0, false, {
-											fileName: _jsxFileName$9,
-											lineNumber: 54,
-											columnNumber: 19
-										}, void 0)]
-									}, void 0, true, {
-										fileName: _jsxFileName$9,
-										lineNumber: 52,
-										columnNumber: 17
-									}, void 0)
-								]
-							}, void 0, true, {
-								fileName: _jsxFileName$9,
-								lineNumber: 39,
-								columnNumber: 15
-							}, void 0)]
-						}, void 0, true, {
-							fileName: _jsxFileName$9,
-							lineNumber: 32,
-							columnNumber: 13
-						}, void 0)
-					}, void 0, false, {
-						fileName: _jsxFileName$9,
-						lineNumber: 31,
-						columnNumber: 11
-					}, void 0)]
-				}, void 0, true, {
-					fileName: _jsxFileName$9,
-					lineNumber: 24,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed",
-					children: /* @__PURE__ */ jsxDEV("p", { children: "真正有效的留守制度，不應只是「留下資料」，而應成為登山安全管理系統中的重要環節。留守不是被動等待，而是主動參與。" }, void 0, false, {
-						fileName: _jsxFileName$9,
-						lineNumber: 63,
-						columnNumber: 11
-					}, void 0)
-				}, void 0, false, {
-					fileName: _jsxFileName$9,
-					lineNumber: 62,
-					columnNumber: 9
-				}, void 0)
-			]
-		}, void 0, true, {
-			fileName: _jsxFileName$9,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0)
-	}, void 0, false, {
-		fileName: _jsxFileName$9,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
-};
-//#endregion
-//#region src/components/SectionRoleDefinition.tsx
-var _jsxFileName$8 = "/app/applet/src/components/SectionRoleDefinition.tsx";
-var SectionRoleDefinition = () => {
-	return /* @__PURE__ */ jsxDEV("section", {
-		id: "chapter-2",
-		className: "py-12 sm:py-16 border-b border-[#1F2B24] bg-[#0F1412]",
-		children: /* @__PURE__ */ jsxDEV("div", {
-			className: "max-w-4xl mx-auto px-4 sm:px-6",
-			children: [/* @__PURE__ */ jsxDEV("h2", {
-				className: "text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EC] tracking-tight mb-8",
-				children: "二、重新定義留守人的角色"
-			}, void 0, false, {
-				fileName: _jsxFileName$8,
-				lineNumber: 9,
-				columnNumber: 9
-			}, void 0), /* @__PURE__ */ jsxDEV("div", {
-				className: "space-y-6 text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed",
+		}), /* @__PURE__ */ jsxs("p", { children: [
+			"回到 ",
+			/* @__PURE__ */ jsx(L, {
+				href: `${H}intro`,
+				children: "入門導讀"
+			}),
+			"。"
+		] })]
+	})
+] });
+// src/faq.json
+var faq_default = [
+	["登山留守人要找誰？", "找固定的專業留守人，不是臨時湊人。要懂登山、懂路線、懂領隊帶隊方式，能看地圖與 GPX，能對接消防與空勤，情緒穩定且能守住資訊。留守人是制度，不是形式。"],
+	["家屬可以當留守人嗎？", "不建議當唯一留守人。家屬最在意的是平安，容易在回報缺漏時恐慌、或為了求安心而勸等，也看不懂路線與地圖。家屬可以是被通知對象，但判斷與啟動要由固定專業留守人負責。"],
+	["失聯多久要報案？", "不是等幾小時，是看回報節點有沒有到。定時回報、狀況回報、營地回報三種節點，缺一個就是異常訊號，要立刻依流程確認；確認不到再依路線、天氣與隊伍狀況啟動報案。"],
+	["衛星通訊回報怎麼定？", "行前先定三種節點：定時回報、狀況回報、營地回報。每則回報固定格式：位置、人數、狀況、下一節點時間。節點與缺報處理流程都寫進資訊包，留守人行前確認。"],
+	["正常延誤跟異常怎麼分？", "山屋晚到、天候延後，且回報節點都有到，屬正常。回報節點缺失、位置長時間不動、路線明顯偏離，是異常。看的是回報節點、路線與天氣，不是固定小時數。"],
+	["領隊說要報案、留守人說不用，誰說了算？", "領隊現場判斷優先。領隊認為要報案，留守人不質疑、不勸等，立即啟動。作者實際遇過這種分歧，留守人判斷不用、領隊認為要報案；現場看得到人，山下看不到。"],
+	["隊員走不動是真的還是假的，怎麼判斷？", "不判斷。不管隊員是真的或是假的走不動，原因不明皆以高山症論定，直接叫空勤救援。猜隊員是不是裝的、是不是休息一下就好，猜的時間就是延誤的時間。"],
+	["什麼時候叫空勤救援？", "隊員走不動且原因不明，就叫，不需要先觀察或休息再評估。領隊現場判斷，留守人收到通報立即啟動，不質疑。能下撤與求援並行評估，但不能因此延後求援。"],
+	["報案要提供什麼資訊？", "一次給齊：座標、高度、人數、症狀、意識、呼吸、步態、天氣、風速，以及可降落或吊掛的條件。另備隊伍名單、路線、最後回報時間與衛星設備號碼。"],
+	["家屬誰通知？", "由留守人統一通知，不由隊員或網路個別傳。只說已確認的事實與目前處置，不猜測、不轉傳未經證實的消息，避免恐慌與網路謠言。"],
+	["留守人要拿到哪些行前資料？", "完整行程計畫書、GPX、每日營地與回報節點、全員名冊與健康資料、保險與申請資料、衛星通訊設備號碼、撤退路線、觸發條件。缺任何一項，退回補齊才算留守成立。"],
+	["沒收到回報第一步做什麼？", "第一步不是等，是依資訊包確認：先查衛星設備是否有訊息延遲，再用備用管道聯絡領隊與同行成員。確認不到，就視為異常訊號，依觸發條件啟動，不拖到下一個節點。"],
+	["衛星通訊設備有什麼限制？", "遮蔽（谷地、密林、岩壁）會影響訊號，訊息可能延遲，電力與訂閱有效性要行前確認。所以回報要有固定格式與下一節點時間，缺報時才有依據判斷。"],
+	["事故後要檢討什麼？", "通訊流程、回報節點、判斷標準與制度修正。死亡案例的重點是領隊、留守人與消防三方都誤判，問題在判斷標準有漏洞，所以把猜拿掉，改成明確規則。"]
+];
+// src/components/Faq.tsx
+var Faq = () => /* @__PURE__ */ jsx("section", {
+	id: "faq",
+	className: "py-12 sm:py-16 bg-[#0F1412]",
+	children: /* @__PURE__ */ jsxs("div", {
+		className: "max-w-4xl mx-auto px-4 sm:px-6",
+		children: [
+			/* @__PURE__ */ jsx("h2", {
+				className: "text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EC] mb-8",
+				children: "常見問題 FAQ"
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "space-y-4",
+				children: faq_default.map(([q, a]) => /* @__PURE__ */ jsxs("div", {
+					className: "p-5 bg-[#131A17] rounded-lg border border-[#1F2B24]",
+					children: [/* @__PURE__ */ jsx("h3", {
+						className: "text-lg font-serif font-bold text-[#34D399] mb-2",
+						children: q
+					}), /* @__PURE__ */ jsx("p", {
+						className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
+						children: a
+					})]
+				}, q))
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "mt-12 p-8 rounded-xl bg-[#131A17] border border-[#1F2B24] text-center font-serif",
 				children: [
-					/* @__PURE__ */ jsxDEV("p", { children: "現代登山活動中的留守人，不是遠端領隊，也不是山上決策者。他的定位是：" }, void 0, false, {
-						fileName: _jsxFileName$8,
-						lineNumber: 15,
-						columnNumber: 11
-					}, void 0),
-					/* @__PURE__ */ jsxDEV("ul", {
-						className: "space-y-3 pl-6 list-disc text-[#F3F1EC]",
+					/* @__PURE__ */ jsxs("p", {
+						className: "text-xl sm:text-2xl font-bold text-[#F3F1EC] leading-relaxed",
 						children: [
-							/* @__PURE__ */ jsxDEV("li", { children: "山下的資訊管理者" }, void 0, false, {
-								fileName: _jsxFileName$8,
-								lineNumber: 20,
-								columnNumber: 13
-							}, void 0),
-							/* @__PURE__ */ jsxDEV("li", { children: "異常發現者" }, void 0, false, {
-								fileName: _jsxFileName$8,
-								lineNumber: 21,
-								columnNumber: 13
-							}, void 0),
-							/* @__PURE__ */ jsxDEV("li", { children: "外部資源協調者" }, void 0, false, {
-								fileName: _jsxFileName$8,
-								lineNumber: 22,
-								columnNumber: 13
-							}, void 0)
+							"山上的人負責前進，",
+							/* @__PURE__ */ jsx("br", {}),
+							"山下的人負責守護。"
 						]
-					}, void 0, true, {
-						fileName: _jsxFileName$8,
-						lineNumber: 19,
-						columnNumber: 11
-					}, void 0),
-					/* @__PURE__ */ jsxDEV("p", { children: "他的核心任務是在隊伍進入山區後，維持一條與外界連結的安全線。這條線平時可能毫不起眼，卻在緊急時刻成為救援行動得以啟動的關鍵。" }, void 0, false, {
-						fileName: _jsxFileName$8,
-						lineNumber: 25,
-						columnNumber: 11
-					}, void 0),
-					/* @__PURE__ */ jsxDEV("p", { children: "留守人不干預山上的決策，但確保山下的支援系統隨時就緒。他的存在，讓登山隊伍在面對未知風險時，始終有一條退路。" }, void 0, false, {
-						fileName: _jsxFileName$8,
-						lineNumber: 29,
-						columnNumber: 11
-					}, void 0)
-				]
-			}, void 0, true, {
-				fileName: _jsxFileName$8,
-				lineNumber: 14,
-				columnNumber: 9
-			}, void 0)]
-		}, void 0, true, {
-			fileName: _jsxFileName$8,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0)
-	}, void 0, false, {
-		fileName: _jsxFileName$8,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
-};
-//#endregion
-//#region src/components/SectionPreTrip.tsx
-var _jsxFileName$7 = "/app/applet/src/components/SectionPreTrip.tsx";
-var SectionPreTrip = () => {
-	return /* @__PURE__ */ jsxDEV("section", {
-		id: "chapter-3",
-		className: "py-12 sm:py-16 border-b border-[#1F2B24] bg-[#0C100E]",
-		children: /* @__PURE__ */ jsxDEV("div", {
-			className: "max-w-4xl mx-auto px-4 sm:px-6",
-			children: [
-				/* @__PURE__ */ jsxDEV("h2", {
-					className: "text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EC] tracking-tight mb-8",
-					children: "三、行前階段：建立完整資訊基礎"
-				}, void 0, false, {
-					fileName: _jsxFileName$7,
-					lineNumber: 9,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("p", {
-					className: "text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed mb-8",
-					children: "優秀的留守人應在行程開始前積極參與準備工作，而非被動等待隊伍出發後才開始接收資訊。完整的行前準備是留守制度發揮效用的根本。"
-				}, void 0, false, {
-					fileName: _jsxFileName$7,
-					lineNumber: 14,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "space-y-8",
-					children: [
-						/* @__PURE__ */ jsxDEV("div", {
-							className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
-							children: [/* @__PURE__ */ jsxDEV("h3", {
-								className: "text-lg font-serif font-bold text-[#34D399] mb-3",
-								children: "了解隊伍狀況"
-							}, void 0, false, {
-								fileName: _jsxFileName$7,
-								lineNumber: 22,
-								columnNumber: 13
-							}, void 0), /* @__PURE__ */ jsxDEV("p", {
-								className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
-								children: "包括隊伍人數、成員能力、領隊與隊員聯絡方式，以及特殊需求或注意事項，確保對每位成員有基本認識。"
-							}, void 0, false, {
-								fileName: _jsxFileName$7,
-								lineNumber: 25,
-								columnNumber: 13
-							}, void 0)]
-						}, void 0, true, {
-							fileName: _jsxFileName$7,
-							lineNumber: 21,
-							columnNumber: 11
-						}, void 0),
-						/* @__PURE__ */ jsxDEV("div", {
-							className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
-							children: [/* @__PURE__ */ jsxDEV("h3", {
-								className: "text-lg font-serif font-bold text-[#34D399] mb-3",
-								children: "熟悉行程內容"
-							}, void 0, false, {
-								fileName: _jsxFileName$7,
-								lineNumber: 31,
-								columnNumber: 13
-							}, void 0), /* @__PURE__ */ jsxDEV("p", {
-								className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
-								children: "掌握進出山路線、預計每日行程、住宿與紮營位置，以及各節點的預計抵達時間，建立時間軸概念。"
-							}, void 0, false, {
-								fileName: _jsxFileName$7,
-								lineNumber: 34,
-								columnNumber: 13
-							}, void 0)]
-						}, void 0, true, {
-							fileName: _jsxFileName$7,
-							lineNumber: 30,
-							columnNumber: 11
-						}, void 0),
-						/* @__PURE__ */ jsxDEV("div", {
-							className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
-							children: [/* @__PURE__ */ jsxDEV("h3", {
-								className: "text-lg font-serif font-bold text-[#34D399] mb-3",
-								children: "了解風險因素"
-							}, void 0, false, {
-								fileName: _jsxFileName$7,
-								lineNumber: 40,
-								columnNumber: 13
-							}, void 0), /* @__PURE__ */ jsxDEV("p", {
-								className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
-								children: "包括高風險路段、天候影響、崩塌、溪谷、雪地等環境因素，以及可能的撤退路線，形成風險地圖。"
-							}, void 0, false, {
-								fileName: _jsxFileName$7,
-								lineNumber: 43,
-								columnNumber: 13
-							}, void 0)]
-						}, void 0, true, {
-							fileName: _jsxFileName$7,
-							lineNumber: 39,
-							columnNumber: 11
-						}, void 0),
-						/* @__PURE__ */ jsxDEV("div", {
-							className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
-							children: [/* @__PURE__ */ jsxDEV("h3", {
-								className: "text-lg font-serif font-bold text-[#34D399] mb-3",
-								children: "建立應變共識"
-							}, void 0, false, {
-								fileName: _jsxFileName$7,
-								lineNumber: 49,
-								columnNumber: 13
-							}, void 0), /* @__PURE__ */ jsxDEV("p", {
-								className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
-								children: "事先約定何時回報安全、失聯多久需要關注、發生事故如何聯繫，讓每個步驟都有明確的觸發條件。"
-							}, void 0, false, {
-								fileName: _jsxFileName$7,
-								lineNumber: 52,
-								columnNumber: 13
-							}, void 0)]
-						}, void 0, true, {
-							fileName: _jsxFileName$7,
-							lineNumber: 48,
-							columnNumber: 11
-						}, void 0)
-					]
-				}, void 0, true, {
-					fileName: _jsxFileName$7,
-					lineNumber: 19,
-					columnNumber: 9
-				}, void 0)
-			]
-		}, void 0, true, {
-			fileName: _jsxFileName$7,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0)
-	}, void 0, false, {
-		fileName: _jsxFileName$7,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
-};
-//#endregion
-//#region src/components/SectionOnTrail.tsx
-var _jsxFileName$6 = "/app/applet/src/components/SectionOnTrail.tsx";
-var SectionOnTrail = () => {
-	return /* @__PURE__ */ jsxDEV("section", {
-		id: "chapter-4",
-		className: "py-12 sm:py-16 border-b border-[#1F2B24] bg-[#0F1412]",
-		children: /* @__PURE__ */ jsxDEV("div", {
-			className: "max-w-4xl mx-auto px-4 sm:px-6",
-			children: [
-				/* @__PURE__ */ jsxDEV("h2", {
-					className: "text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EC] tracking-tight mb-8",
-					children: "四、行進期間：掌握狀況但不過度干預"
-				}, void 0, false, {
-					fileName: _jsxFileName$6,
-					lineNumber: 9,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "space-y-5 text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed mb-8",
-					children: [/* @__PURE__ */ jsxDEV("p", { children: "科技進步後，留守人可利用衛星通訊設備、GPS 定位、衛星訊息及手機通訊協助掌握隊伍狀況。然而，留守的核心並非「監控」，而是確認是否出現異常。" }, void 0, false, {
-						fileName: _jsxFileName$6,
-						lineNumber: 15,
-						columnNumber: 11
-					}, void 0), /* @__PURE__ */ jsxDEV("p", { children: "留守人需要具備辨別「正常延誤」與「真正異常」的判斷能力：" }, void 0, false, {
-						fileName: _jsxFileName$6,
-						lineNumber: 18,
-						columnNumber: 11
-					}, void 0)]
-				}, void 0, true, {
-					fileName: _jsxFileName$6,
-					lineNumber: 14,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "space-y-6 mb-8",
-					children: [/* @__PURE__ */ jsxDEV("div", {
-						className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
-						children: [/* @__PURE__ */ jsxDEV("h3", {
-							className: "text-lg font-serif font-bold text-[#34D399] mb-3",
-							children: "正常情況——不需過度反應"
-						}, void 0, false, {
-							fileName: _jsxFileName$6,
-							lineNumber: 27,
-							columnNumber: 13
-						}, void 0), /* @__PURE__ */ jsxDEV("p", {
-							className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
-							children: "山屋晚到兩小時、因天候延後行程——這些屬於山域活動的正常範圍，不一定代表危險。過度反應反而會消耗救援資源，造成不必要的恐慌。"
-						}, void 0, false, {
-							fileName: _jsxFileName$6,
-							lineNumber: 30,
-							columnNumber: 13
-						}, void 0)]
-					}, void 0, true, {
-						fileName: _jsxFileName$6,
-						lineNumber: 26,
-						columnNumber: 11
-					}, void 0), /* @__PURE__ */ jsxDEV("div", {
-						className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
-						children: [/* @__PURE__ */ jsxDEV("h3", {
-							className: "text-lg font-serif font-bold text-[#E09443] mb-3",
-							children: "異常情況——需要進一步確認"
-						}, void 0, false, {
-							fileName: _jsxFileName$6,
-							lineNumber: 36,
-							columnNumber: 13
-						}, void 0), /* @__PURE__ */ jsxDEV("p", {
-							className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
-							children: "超過預定時間仍無消息、位置長時間停留異常、路線明顯偏離預定計畫——此時才需要主動聯繫確認，並依應變共識啟動後續程序。"
-						}, void 0, false, {
-							fileName: _jsxFileName$6,
-							lineNumber: 39,
-							columnNumber: 13
-						}, void 0)]
-					}, void 0, true, {
-						fileName: _jsxFileName$6,
-						lineNumber: 35,
-						columnNumber: 11
-					}, void 0)]
-				}, void 0, true, {
-					fileName: _jsxFileName$6,
-					lineNumber: 24,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed",
-					children: /* @__PURE__ */ jsxDEV("p", { children: "留守的藝術，在於知道何時保持靜默，何時採取行動。這需要行前建立的共識作為判斷基準。" }, void 0, false, {
-						fileName: _jsxFileName$6,
-						lineNumber: 48,
-						columnNumber: 11
-					}, void 0)
-				}, void 0, false, {
-					fileName: _jsxFileName$6,
-					lineNumber: 47,
-					columnNumber: 9
-				}, void 0)
-			]
-		}, void 0, true, {
-			fileName: _jsxFileName$6,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0)
-	}, void 0, false, {
-		fileName: _jsxFileName$6,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
-};
-//#endregion
-//#region src/components/SectionIncident.tsx
-var _jsxFileName$5 = "/app/applet/src/components/SectionIncident.tsx";
-var SectionIncident = () => {
-	return /* @__PURE__ */ jsxDEV("section", {
-		id: "chapter-5",
-		className: "py-12 sm:py-16 border-b border-[#1F2B24] bg-[#0C100E]",
-		children: /* @__PURE__ */ jsxDEV("div", {
-			className: "max-w-4xl mx-auto px-4 sm:px-6",
-			children: [
-				/* @__PURE__ */ jsxDEV("h2", {
-					className: "text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EC] tracking-tight mb-8",
-					children: "五、事故發生時：成為資訊整合中心"
-				}, void 0, false, {
-					fileName: _jsxFileName$5,
-					lineNumber: 9,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("p", {
-					className: "text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed mb-8",
-					children: "當山區發生意外，留守人往往是最早接觸外界的人。在這個關鍵時刻，他所掌握的資訊品質，直接影響救援行動的效率與成敗。"
-				}, void 0, false, {
-					fileName: _jsxFileName$5,
-					lineNumber: 14,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "space-y-6 mb-8",
-					children: [
-						/* @__PURE__ */ jsxDEV("div", {
-							className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
-							children: [/* @__PURE__ */ jsxDEV("h3", {
-								className: "text-lg font-serif font-bold text-[#34D399] mb-3",
-								children: "提供完整資訊"
-							}, void 0, false, {
-								fileName: _jsxFileName$5,
-								lineNumber: 22,
-								columnNumber: 13
-							}, void 0), /* @__PURE__ */ jsxDEV("p", {
-								className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
-								children: "包括隊伍名單、路線資料、最後已知位置、通訊狀況、裝備能力，以及入山入園及保險資料。這些資訊是搜救單位制定行動計畫的基礎。"
-							}, void 0, false, {
-								fileName: _jsxFileName$5,
-								lineNumber: 25,
-								columnNumber: 13
-							}, void 0)]
-						}, void 0, true, {
-							fileName: _jsxFileName$5,
-							lineNumber: 21,
-							columnNumber: 11
-						}, void 0),
-						/* @__PURE__ */ jsxDEV("div", {
-							className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
-							children: [/* @__PURE__ */ jsxDEV("h3", {
-								className: "text-lg font-serif font-bold text-[#34D399] mb-3",
-								children: "協助啟動救援"
-							}, void 0, false, {
-								fileName: _jsxFileName$5,
-								lineNumber: 31,
-								columnNumber: 13
-							}, void 0), /* @__PURE__ */ jsxDEV("p", {
-								className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
-								children: "依情況聯繫消防單位、搜救單位、國家公園管理處及相關協助資源，確保救援力量能夠迅速集結。"
-							}, void 0, false, {
-								fileName: _jsxFileName$5,
-								lineNumber: 34,
-								columnNumber: 13
-							}, void 0)]
-						}, void 0, true, {
-							fileName: _jsxFileName$5,
-							lineNumber: 30,
-							columnNumber: 11
-						}, void 0),
-						/* @__PURE__ */ jsxDEV("div", {
-							className: "p-5 sm:p-6 bg-[#131A17] rounded-lg border border-[#1F2B24]",
-							children: [/* @__PURE__ */ jsxDEV("h3", {
-								className: "text-lg font-serif font-bold text-[#34D399] mb-3",
-								children: "維持正確資訊傳遞"
-							}, void 0, false, {
-								fileName: _jsxFileName$5,
-								lineNumber: 40,
-								columnNumber: 13
-							}, void 0), /* @__PURE__ */ jsxDEV("p", {
-								className: "text-base font-serif text-[#CDC8BD] leading-relaxed",
-								children: "避免家屬恐慌、網路謠言及錯誤消息干擾救援行動。留守人是資訊的守門人，確保每一條訊息都經過核實才對外傳遞。"
-							}, void 0, false, {
-								fileName: _jsxFileName$5,
-								lineNumber: 43,
-								columnNumber: 13
-							}, void 0)]
-						}, void 0, true, {
-							fileName: _jsxFileName$5,
-							lineNumber: 39,
-							columnNumber: 11
-						}, void 0)
-					]
-				}, void 0, true, {
-					fileName: _jsxFileName$5,
-					lineNumber: 19,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed",
-					children: /* @__PURE__ */ jsxDEV("p", { children: "留守人的價值，不只是「通知」，而是提供搜救所需的關鍵資訊——讓救援行動從一開始就走在正確的方向上。" }, void 0, false, {
-						fileName: _jsxFileName$5,
-						lineNumber: 52,
-						columnNumber: 11
-					}, void 0)
-				}, void 0, false, {
-					fileName: _jsxFileName$5,
-					lineNumber: 51,
-					columnNumber: 9
-				}, void 0)
-			]
-		}, void 0, true, {
-			fileName: _jsxFileName$5,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0)
-	}, void 0, false, {
-		fileName: _jsxFileName$5,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
-};
-//#endregion
-//#region src/components/SectionPostTrip.tsx
-var _jsxFileName$4 = "/app/applet/src/components/SectionPostTrip.tsx";
-var SectionPostTrip = () => {
-	return /* @__PURE__ */ jsxDEV("section", {
-		id: "chapter-6",
-		className: "py-12 sm:py-16 border-b border-[#1F2B24] bg-[#0F1412]",
-		children: /* @__PURE__ */ jsxDEV("div", {
-			className: "max-w-4xl mx-auto px-4 sm:px-6",
-			children: [
-				/* @__PURE__ */ jsxDEV("h2", {
-					className: "text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EC] tracking-tight mb-8",
-					children: "六、行程結束後：建立安全回饋機制"
-				}, void 0, false, {
-					fileName: _jsxFileName$4,
-					lineNumber: 9,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("p", {
-					className: "text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed mb-6",
-					children: "一次登山行程的結束，是下一次更好準備的開始。完成行程後，留守人可協助整個團隊進行系統性的檢討，讓每一次的經驗都轉化為制度的進步。"
-				}, void 0, false, {
-					fileName: _jsxFileName$4,
-					lineNumber: 14,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("ul", {
-					className: "space-y-3 pl-6 list-disc text-base sm:text-lg font-serif text-[#F3F1EC] mb-8",
-					children: [
-						/* @__PURE__ */ jsxDEV("li", { children: "通訊流程是否有效" }, void 0, false, {
-							fileName: _jsxFileName$4,
-							lineNumber: 20,
-							columnNumber: 11
-						}, void 0),
-						/* @__PURE__ */ jsxDEV("li", { children: "回報方式是否合理" }, void 0, false, {
-							fileName: _jsxFileName$4,
-							lineNumber: 21,
-							columnNumber: 11
-						}, void 0),
-						/* @__PURE__ */ jsxDEV("li", { children: "應變流程是否需要改善" }, void 0, false, {
-							fileName: _jsxFileName$4,
-							lineNumber: 22,
-							columnNumber: 11
-						}, void 0),
-						/* @__PURE__ */ jsxDEV("li", { children: "未來行程是否需要調整" }, void 0, false, {
-							fileName: _jsxFileName$4,
-							lineNumber: 23,
-							columnNumber: 11
-						}, void 0)
-					]
-				}, void 0, true, {
-					fileName: _jsxFileName$4,
-					lineNumber: 19,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "space-y-4 text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed",
-					children: /* @__PURE__ */ jsxDEV("p", { children: "這種系統性的回顧，讓登山安全不再依賴個人經驗的積累，而是形成可傳承、可複製的制度性知識。每一次登山經驗，都轉化為下一次更好的安全制度。" }, void 0, false, {
-						fileName: _jsxFileName$4,
-						lineNumber: 28,
-						columnNumber: 11
-					}, void 0)
-				}, void 0, false, {
-					fileName: _jsxFileName$4,
-					lineNumber: 27,
-					columnNumber: 9
-				}, void 0)
-			]
-		}, void 0, true, {
-			fileName: _jsxFileName$4,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0)
-	}, void 0, false, {
-		fileName: _jsxFileName$4,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
-};
-//#endregion
-//#region src/components/SectionConclusion.tsx
-var _jsxFileName$3 = "/app/applet/src/components/SectionConclusion.tsx";
-var SectionConclusion = () => {
-	return /* @__PURE__ */ jsxDEV("section", {
-		id: "chapter-7",
-		className: "py-12 sm:py-20 bg-[#0C100E]",
-		children: /* @__PURE__ */ jsxDEV("div", {
-			className: "max-w-4xl mx-auto px-4 sm:px-6",
-			children: [
-				/* @__PURE__ */ jsxDEV("h2", {
-					className: "text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EC] tracking-tight mb-8",
-					children: "七、結語：留守，是登山安全的一部分"
-				}, void 0, false, {
-					fileName: _jsxFileName$3,
-					lineNumber: 9,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "space-y-6 text-base sm:text-lg font-serif text-[#CDC8BD] leading-relaxed mb-12",
-					children: [/* @__PURE__ */ jsxDEV("p", { children: "真正成熟的登山活動，不只是做好山上的準備，也要建立山下的支援系統。一位優秀的留守人，不一定站在第一線，卻能在關鍵時刻提供最大的支援。" }, void 0, false, {
-						fileName: _jsxFileName$3,
-						lineNumber: 15,
-						columnNumber: 11
-					}, void 0), /* @__PURE__ */ jsxDEV("p", { children: "他不是等待消息的人，而是守護整趟旅程安全的最後一道防線。建立完整的留守制度，讓登山不只是挑戰未知，而是在準備充分下，安全探索山林。" }, void 0, false, {
-						fileName: _jsxFileName$3,
-						lineNumber: 18,
-						columnNumber: 11
-					}, void 0)]
-				}, void 0, true, {
-					fileName: _jsxFileName$3,
-					lineNumber: 14,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("div", {
-					className: "p-8 sm:p-12 rounded-xl bg-[#131A17] border border-[#1F2B24] text-center space-y-6",
-					children: [/* @__PURE__ */ jsxDEV("div", {
-						className: "space-y-4 font-serif",
-						children: [
-							/* @__PURE__ */ jsxDEV("p", {
-								className: "text-xl sm:text-2xl md:text-3xl font-bold tracking-wide text-[#F3F1EC] leading-relaxed",
-								children: [
-									"山上的人負責前進，",
-									/* @__PURE__ */ jsxDEV("br", {}, void 0, false, {
-										fileName: _jsxFileName$3,
-										lineNumber: 27,
-										columnNumber: 24
-									}, void 0),
-									"山下的人負責守護。"
-								]
-							}, void 0, true, {
-								fileName: _jsxFileName$3,
-								lineNumber: 26,
-								columnNumber: 13
-							}, void 0),
-							/* @__PURE__ */ jsxDEV("div", { className: "w-10 h-0.5 bg-[#E09443] mx-auto my-4" }, void 0, false, {
-								fileName: _jsxFileName$3,
-								lineNumber: 31,
-								columnNumber: 13
-							}, void 0),
-							/* @__PURE__ */ jsxDEV("p", {
-								className: "text-base sm:text-lg text-[#CDC8BD] leading-relaxed font-normal",
-								children: [
-									"建立完整的留守制度，",
-									/* @__PURE__ */ jsxDEV("br", {}, void 0, false, {
-										fileName: _jsxFileName$3,
-										lineNumber: 34,
-										columnNumber: 25
-									}, void 0),
-									"讓登山不只是挑戰未知，",
-									/* @__PURE__ */ jsxDEV("br", {}, void 0, false, {
-										fileName: _jsxFileName$3,
-										lineNumber: 35,
-										columnNumber: 26
-									}, void 0),
-									"而是在準備充分下，安全探索山林。"
-								]
-							}, void 0, true, {
-								fileName: _jsxFileName$3,
-								lineNumber: 33,
-								columnNumber: 13
-							}, void 0)
-						]
-					}, void 0, true, {
-						fileName: _jsxFileName$3,
-						lineNumber: 25,
-						columnNumber: 11
-					}, void 0), /* @__PURE__ */ jsxDEV("div", {
-						className: "pt-6 border-t border-[#1F2B24] text-sm text-[#8E9B93] font-serif",
+					}),
+					/* @__PURE__ */ jsx("div", { className: "w-10 h-0.5 bg-[#E09443] mx-auto my-4" }),
+					/* @__PURE__ */ jsx("p", {
+						className: "text-[#CDC8BD]",
+						children: "留守制度不是留下電話求安心，是山下真的有人能判斷、能啟動救援。"
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "pt-6 mt-6 border-t border-[#1F2B24] text-sm text-[#8E9B93]",
 						children: "— 亞馬遜國家山岳協會 登山安全宣導"
-					}, void 0, false, {
-						fileName: _jsxFileName$3,
-						lineNumber: 40,
-						columnNumber: 11
-					}, void 0)]
-				}, void 0, true, {
-					fileName: _jsxFileName$3,
-					lineNumber: 24,
-					columnNumber: 9
-				}, void 0)
-			]
-		}, void 0, true, {
-			fileName: _jsxFileName$3,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0)
-	}, void 0, false, {
-		fileName: _jsxFileName$3,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
-};
-//#endregion
-//#region src/components/Footer.tsx
-var _jsxFileName$2 = "/app/applet/src/components/Footer.tsx";
+					})
+				]
+			})
+		]
+	})
+});
+// src/components/Footer.tsx
 var Footer = () => {
-	return /* @__PURE__ */ jsxDEV("footer", {
+	return /* @__PURE__ */ jsx("footer", {
 		className: "bg-[#090D0B] text-[#8E9B93] py-10 text-center text-sm font-sans border-t border-[#1F2B24]",
-		children: /* @__PURE__ */ jsxDEV("div", {
+		children: /* @__PURE__ */ jsxs("div", {
 			className: "max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8",
 			children: [
-				/* @__PURE__ */ jsxDEV("a", {
+				/* @__PURE__ */ jsx("a", {
 					href: "https://amazon-hike.com/",
 					className: "text-[#E6E4DE] hover:text-[#34D399] transition-colors font-serif font-medium text-sm sm:text-base",
 					children: "亞馬遜國家山岳協會"
-				}, void 0, false, {
-					fileName: _jsxFileName$2,
-					lineNumber: 7,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("span", {
+				}),
+				/* @__PURE__ */ jsx("span", {
 					"aria-hidden": "true",
 					className: "hidden sm:inline text-[#23352B]",
 					children: "·"
-				}, void 0, false, {
-					fileName: _jsxFileName$2,
-					lineNumber: 13,
-					columnNumber: 9
-				}, void 0),
-				/* @__PURE__ */ jsxDEV("a", {
+				}),
+				/* @__PURE__ */ jsx("a", {
 					href: "https://amazon-hike.com/intro",
 					className: "text-[#9CA3AF] hover:text-[#E6E4DE] transition-colors text-sm",
 					children: "回到登山入門教學"
-				}, void 0, false, {
-					fileName: _jsxFileName$2,
-					lineNumber: 14,
-					columnNumber: 9
-				}, void 0)
+				})
 			]
-		}, void 0, true, {
-			fileName: _jsxFileName$2,
-			lineNumber: 6,
-			columnNumber: 7
-		}, void 0)
-	}, void 0, false, {
-		fileName: _jsxFileName$2,
-		lineNumber: 5,
-		columnNumber: 5
-	}, void 0);
+		})
+	});
 };
-//#endregion
-//#region src/App.tsx
-/**
-* @license
-* SPDX-License-Identifier: Apache-2.0
-*/
-var _jsxFileName$1 = "/app/applet/src/App.tsx";
+// src/App.tsx
 function App() {
-	return /* @__PURE__ */ jsxDEV("div", {
+	return /* @__PURE__ */ jsxs("div", {
 		className: "min-h-screen bg-[#0C100E] text-[#E6E4DE] selection:bg-[#1E3B2E] selection:text-[#A7F3D0]",
 		children: [
-			/* @__PURE__ */ jsxDEV(Navbar, {}, void 0, false, {
-				fileName: _jsxFileName$1,
-				lineNumber: 21,
-				columnNumber: 7
-			}, this),
-			/* @__PURE__ */ jsxDEV("main", { children: [
-				/* @__PURE__ */ jsxDEV(Hero, {}, void 0, false, {
-					fileName: _jsxFileName$1,
-					lineNumber: 24,
-					columnNumber: 9
-				}, this),
-				/* @__PURE__ */ jsxDEV(SectionForeword, {}, void 0, false, {
-					fileName: _jsxFileName$1,
-					lineNumber: 25,
-					columnNumber: 9
-				}, this),
-				/* @__PURE__ */ jsxDEV(SectionRoleDefinition, {}, void 0, false, {
-					fileName: _jsxFileName$1,
-					lineNumber: 26,
-					columnNumber: 9
-				}, this),
-				/* @__PURE__ */ jsxDEV(SectionPreTrip, {}, void 0, false, {
-					fileName: _jsxFileName$1,
-					lineNumber: 27,
-					columnNumber: 9
-				}, this),
-				/* @__PURE__ */ jsxDEV(SectionOnTrail, {}, void 0, false, {
-					fileName: _jsxFileName$1,
-					lineNumber: 28,
-					columnNumber: 9
-				}, this),
-				/* @__PURE__ */ jsxDEV(SectionIncident, {}, void 0, false, {
-					fileName: _jsxFileName$1,
-					lineNumber: 29,
-					columnNumber: 9
-				}, this),
-				/* @__PURE__ */ jsxDEV(SectionPostTrip, {}, void 0, false, {
-					fileName: _jsxFileName$1,
-					lineNumber: 30,
-					columnNumber: 9
-				}, this),
-				/* @__PURE__ */ jsxDEV(SectionConclusion, {}, void 0, false, {
-					fileName: _jsxFileName$1,
-					lineNumber: 31,
-					columnNumber: 9
-				}, this)
-			] }, void 0, true, {
-				fileName: _jsxFileName$1,
-				lineNumber: 23,
-				columnNumber: 7
-			}, this),
-			/* @__PURE__ */ jsxDEV(Footer, {}, void 0, false, {
-				fileName: _jsxFileName$1,
-				lineNumber: 34,
-				columnNumber: 7
-			}, this)
+			/* @__PURE__ */ jsx(Navbar, {}),
+			/* @__PURE__ */ jsxs("main", { children: [
+				/* @__PURE__ */ jsx(Hero, {}),
+				/* @__PURE__ */ jsx(Body, {}),
+				/* @__PURE__ */ jsx(Faq, {})
+			] }),
+			/* @__PURE__ */ jsx(Footer, {})
 		]
-	}, void 0, true, {
-		fileName: _jsxFileName$1,
-		lineNumber: 20,
-		columnNumber: 5
-	}, this);
+	});
 }
-//#endregion
-//#region src/entry-server.tsx
-var _jsxFileName = "/app/applet/src/entry-server.tsx";
+// src/entry-server.tsx
 function render() {
-	return renderToString(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
-		fileName: _jsxFileName,
-		lineNumber: 5,
-		columnNumber: 25
-	}, this));
+	return renderToString(/* @__PURE__ */ jsx(App, {}));
 }
-//#endregion
 export { render };

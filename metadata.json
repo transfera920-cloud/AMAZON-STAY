@@ -1,6 +1,8 @@
 {
-  "name": "登山留守人的角色與價值 - 山下的守護者",
-  "description": "亞馬遜國家山岳協會登山安全宣導：重新定義留守人於登山安全的角色——他不是等待消息的人，而是守護整趟旅程安全的最後一道防線。",
+  "name": "留守人不是等消息的人｜固定專業留守、衛星回報與空勤救援判斷",
+  "description": "留守人是固定的專業留守人，不是家屬輪流。領隊用衛星通訊定時、狀況、到營地回報，缺回報就是異常。隊員走不動、原因不明，皆以高山症論定，直接叫空勤救援，不猜、不等。",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
