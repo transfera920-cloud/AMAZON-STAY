@@ -87,7 +87,7 @@ export const Body: React.FC = () => (
       <Card title="接駁車司機的角色">
         <p>接駁車司機是下山端的節點之一：知道接送時間與下山出口，約定時間沒接到人時通知留守人。司機不負責判斷事故，也不取代留守人，判斷與啟動仍由領隊與留守人負責。</p>
       </Card>
-      <p>延伸閱讀：<L href={`${H}chapter25/`}>時間與光線風險管理</L>、<L href={`${H}chapter26/`}>迷路</L>、<L href={`${H}chapter43/`}>氣象判讀領隊現場版</L>、<L href={`${H}chapter42/`}>失溫</L>。</p>
+      <p>延伸閱讀：<L href={`${H}chapter25/`}>時間與光線風險管理</L>、<L href={`${H}chapter26/`}>迷路</L>、<L href={`${H}chapter41/`}>Windy 圖層教學手冊</L>、<L href={`${H}chapter42/`}>失溫</L>。</p>
     </Sec>
 
     <Sec id="sec-5" title="五、誰決定報案：領隊現場判斷優先">
