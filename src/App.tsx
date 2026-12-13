@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { Body } from './components/Body';
 import { Faq } from './components/Faq';
 import { Footer } from './components/Footer';
+import {SummaryField} from './components/UpgradeSections';
 
 export default function App() {
   return (
@@ -14,7 +15,7 @@ export default function App() {
         <Body />
         <Faq />
       </main>
-      <Footer />
+      <SummaryField /><Footer />
     </div>
   );
 }
